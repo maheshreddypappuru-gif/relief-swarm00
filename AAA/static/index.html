@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisSwarm | Autonomous Disaster Logistics Swarm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-sky-500 selection:text-slate-950">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-sky-400 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950 focus:outline-none focus:ring-2 focus:ring-white"
+  >
+    Skip to main mission control
+  </a>
+
+  <header class="border-b border-slate-800 bg-slate-900/95 sticky top-0 z-40 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300" aria-hidden="true">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V7l8-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white">AegisSwarm Logistics Command</h1>
+          <p class="text-sm text-slate-300">Autonomous 4-Agent Emergency Supply &amp; Safe Routing Swarm</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span
+          id="system-health-badge"
+          class="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-950 px-3 py-1 text-xs font-semibold text-emerald-200"
+          aria-label="System operational status"
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          System Checking...
+        </span>
+        <span
+          id="ai-mode-badge"
+          class="inline-flex items-center rounded-full border border-slate-600 bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-200"
+          aria-label="Current AI execution mode"
+        >
+          Mode: Standby
+        </span>
+      </div>
+    </div>
+
+    <nav aria-label="Primary dashboard navigation" class="border-t border-slate-800/80 bg-slate-950/80">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap gap-2 py-2">
+        <a href="#mission-control" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Mission Control</a>
+        <a href="#network-map" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Corridor Map</a>
+        <a href="#swarm-agents" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">4-Agent Swarm</a>
+        <a href="#dispatch-orders" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Orders &amp; Fleet</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+    <!-- Mission Control Section -->
+    <section id="mission-control" aria-label="Disaster Relief Mission Control" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <article class="lg:col-span-5 rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="inline-block rounded-md bg-amber-400/15 border border-amber-400/40 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
+            One-Click Live Swarm Demo
+          </span>
+          <h2 class="mt-3 text-2xl font-bold text-white">Cyclone Vayu-IV Emergency Scenario</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Triggers all 4 specialized AI agents concurrently &amp; sequentially: detects severe coastal storm surge,
+            blocks flooded highways, allocates 4,000 L potable water from inland depots, computes a safe inland detour,
+            and dispatches relief convoys with driver alerts.
+          </p>
+          <dl class="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs">
+            <div>
+              <dt class="text-slate-400">Target Sector</dt>
+              <dd class="font-semibold text-slate-100">Kakinada Shelter (ZONE-KKD)</dd>
+            </div>
+            <div>
+              <dt class="text-slate-400">Telemetry Peak</dt>
+              <dd class="font-semibold text-rose-300">148 km/h Wind · 115 mm/hr</dd>
+            </div>
+          </dl>
+        </div>
+
+        <button
+          id="simulate-cyclone-btn"
+          type="button"
+          aria-label="Simulate Cyclone Relief using all four AI swarm agents"
+          class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3.5 text-base font-bold text-slate-950 shadow hover:bg-sky-300 active:bg-sky-500 transition disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Simulate Cyclone Relief</span>
+        </button>
+      </article>
+
+      <article class="lg:col-span-7 rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-lg">
+        <h2 class="text-xl font-bold text-white">Custom Relief Dispatch Request</h2>
+        <p class="mt-1 text-sm text-slate-300">All fields are validated server-side with Pydantic v2 bounds and enums.</p>
+
+        <form id="dispatch-form" aria-label="Custom disaster relief dispatch form" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="disaster-type" class="block text-sm font-semibold text-slate-200">Disaster Event</label>
+            <select
+              id="disaster-type"
+              name="disaster_type"
+              aria-label="Select disaster event type"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <option value="CYCLONE">CYCLONE</option>
+              <option value="FLOOD">FLOOD</option>
+              <option value="EARTHQUAKE">EARTHQUAKE</option>
+              <option value="HEATWAVE">HEATWAVE</option>
+              <option value="LANDSLIDE">LANDSLIDE</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="target-zone" class="block text-sm font-semibold text-slate-200">Target Zone</label>
+            <select
+              id="target-zone"
+              name="target_zone_id"
+              aria-label="Select target disaster zone"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <option value="ZONE-KKD" data-lat="16.9891" data-lon="82.2475">ZONE-KKD — Kakinada Coastal Shelter</option>
+              <option value="ZONE-MCH" data-lat="16.1875" data-lon="81.1389">ZONE-MCH — Machilipatnam Cyclone Sector</option>
+              <option value="ZONE-KVL" data-lat="14.9132" data-lon="79.9930">ZONE-KVL — Kavali Flooded Sector</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="supply-category" class="block text-sm font-semibold text-slate-200">Essential Supply</label>
+            <select
+              id="supply-category"
+              name="supply_category"
+              aria-label="Select essential supply category"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <option value="WATER_LITERS">WATER_LITERS</option>
+              <option value="MEDICAL_KITS">MEDICAL_KITS</option>
+              <option value="FOOD_RATIONS">FOOD_RATIONS</option>
+              <option value="SHELTER_TARPS">SHELTER_TARPS</option>
+              <option value="POWER_GENERATORS">POWER_GENERATORS</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="quantity" class="block text-sm font-semibold text-slate-200">Quantity (Units)</label>
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              max="1000000"
+              value="350"
+              required
+              aria-label="Enter supply quantity needed"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            />
+          </div>
+
+          <div>
+            <label for="target-lat" class="block text-sm font-semibold text-slate-200">Latitude [-90, 90]</label>
+            <input
+              id="target-lat"
+              name="target_lat"
+              type="number"
+              step="0.0001"
+              min="-90"
+              max="90"
+              value="16.9891"
+              required
+              aria-label="Target latitude"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            />
+          </div>
+
+          <div>
+            <label for="target-lon" class="block text-sm font-semibold text-slate-200">Longitude [-180, 180]</label>
+            <input
+              id="target-lon"
+              name="target_lon"
+              type="number"
+              step="0.0001"
+              min="-180"
+              max="180"
+              value="82.2475"
+              required
+              aria-label="Target longitude"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            />
+          </div>
+
+          <div>
+            <label for="urgency" class="block text-sm font-semibold text-slate-200">Mission Urgency</label>
+            <select
+              id="urgency"
+              name="urgency"
+              aria-label="Select mission urgency level"
+              class="mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="HIGH" selected>HIGH</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="LOW">LOW</option>
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <button
+              id="custom-dispatch-btn"
+              type="submit"
+              aria-label="Run 4-agent dispatch swarm for custom request"
+              class="w-full rounded-lg border border-emerald-400 bg-emerald-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-300 transition disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            >
+              Execute Custom Swarm Dispatch
+            </button>
+          </div>
+        </form>
+        <p id="form-error" role="alert" class="mt-3 hidden rounded-lg border border-rose-500/60 bg-rose-950/70 px-3 py-2 text-sm text-rose-200"></p>
+      </article>
+    </section>
+
+    <!-- Corridor Map & Live Swarm Telemetry -->
+    <section id="network-map" aria-label="Regional Logistics Network and Safe Route Map" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <article class="lg:col-span-7 rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-white">Live Corridor &amp; Hazard Map</h2>
+            <p id="region-subtitle" class="text-sm text-slate-300">Loading regional corridor topology...</p>
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-200">
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400" aria-hidden="true"></span>Safe Route</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-500" aria-hidden="true"></span>Blocked Road</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-sky-400" aria-hidden="true"></span>Depot</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true"></span>Disaster Zone</span>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-3">
+          <svg
+            id="corridor-svg"
+            viewBox="0 0 760 440"
+            role="img"
+            aria-label="Interactive regional disaster logistics road network showing warehouses, junctions, disaster zones, blocked roads, and computed safe delivery route"
+            class="w-full h-auto"
+          ></svg>
+        </div>
+
+        <div id="route-summary-banner" class="mt-4 rounded-xl border border-slate-800 bg-slate-950/90 p-3 text-sm text-slate-200">
+          Run <strong>Simulate Cyclone Relief</strong> or a custom dispatch to highlight the active safe detour and blocked coastal corridors.
+        </div>
+      </article>
+
+      <article class="lg:col-span-5 rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-lg flex flex-col">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-white">Live Agent Execution Log</h2>
+          <span id="latency-pill" class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-semibold text-sky-300">
+            Latency: —
+          </span>
+        </div>
+        <p class="mt-1 text-sm text-slate-300">Real-time concurrent &amp; sequential handoffs across all 4 AI agents.</p>
+        <div
+          id="agent-live-log"
+          aria-live="polite"
+          aria-label="Live AI swarm execution log"
+          class="mt-4 flex-1 space-y-3 overflow-y-auto max-h-[420px] rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm"
+        >
+          <p class="text-slate-400">Awaiting mission trigger. Click &ldquo;Simulate Cyclone Relief&rdquo; to launch the swarm.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4-Agent Cards -->
+    <section id="swarm-agents" aria-label="Four-Agent Swarm Execution Telemetry" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <article id="card-weather" class="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">1. Weather Agent</h3>
+          <span id="badge-weather" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-300">IDLE</span>
+        </div>
+        <p id="body-weather" class="mt-3 text-sm text-slate-300">Monitors wind, rainfall, and storm surge to classify severity and close flooded roads.</p>
+      </article>
+
+      <article id="card-inventory" class="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">2. Inventory Agent</h3>
+          <span id="badge-inventory" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-300">IDLE</span>
+        </div>
+        <p id="body-inventory" class="mt-3 text-sm text-slate-300">Runs concurrently with Weather Agent to match urgent requests to nearest stocked depots.</p>
+      </article>
+
+      <article id="card-routing" class="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">3. Safe Routing Agent</h3>
+          <span id="badge-routing" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-300">IDLE</span>
+        </div>
+        <p id="body-routing" class="mt-3 text-sm text-slate-300">Computes risk-weighted shortest safe delivery corridors avoiding all blocked roads.</p>
+      </article>
+
+      <article id="card-dispatch" class="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">4. Dispatch Agent</h3>
+          <span id="badge-dispatch" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-slate-300">IDLE</span>
+        </div>
+        <p id="body-dispatch" class="mt-3 text-sm text-slate-300">Assigns optimal fleet vehicles and emits autonomous relief orders and driver alerts.</p>
+      </article>
+    </section>
+
+    <!-- Orders, Allocations & Fleet -->
+    <section id="dispatch-orders" aria-label="Inventory Allocations, Relief Orders, and Driver Alerts" class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <article class="rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-lg">
+        <h2 class="text-xl font-bold text-white">Autonomous Relief Order &amp; Driver Alerts</h2>
+        <div id="dispatch-output" class="mt-4 space-y-4 text-sm text-slate-300">
+          <p class="text-slate-400">No active dispatch orders yet.</p>
+        </div>
+      </article>
+
+      <article class="rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-lg">
+        <h2 class="text-xl font-bold text-white">Regional Warehouse Stock &amp; Fleet Status</h2>
+        <div id="state-tables" class="mt-4 space-y-4 text-sm text-slate-300">
+          <p class="text-slate-400">Loading regional depot inventory...</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-800 bg-slate-900/90 py-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-300">
+      <p>PromptWars Hackathon (NIAT Annamacharya) · Problem Statement #2: Autonomous Emergency Response &amp; Supply Chain Logistics Swarm</p>
+      <div class="flex gap-4">
+        <a href="/health" class="underline hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded">Health JSON</a>
+        <a href="/docs" class="underline hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded">OpenAPI Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      network: null,
+      lastSwarm: null,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = String(text ?? "");
+      return div.innerHTML;
+    }
+
+    function projectCoordinates(nodes) {
+      const lats = nodes.map((n) => n.lat);
+      const lons = nodes.map((n) => n.lon);
+      const minLat = Math.min(...lats);
+      const maxLat = Math.max(...lats);
+      const minLon = Math.min(...lons);
+      const maxLon = Math.max(...lons);
+      const padX = 75;
+      const padY = 55;
+      const width = 760 - padX * 2;
+      const height = 440 - padY * 2;
+
+      const coords = {};
+      for (const node of nodes) {
+        const x = padX + ((node.lon - minLon) / (maxLon - minLon || 1)) * width;
+        const y = 440 - padY - ((node.lat - minLat) / (maxLat - minLat || 1)) * height;
+        coords[node.id] = { x, y, node };
+      }
+      return coords;
+    }
+
+    function renderNetworkMap(network, swarm) {
+      const svg = el("corridor-svg");
+      if (!network || !network.nodes || !network.nodes.length) return;
+
+      const coords = projectCoordinates(network.nodes);
+      const blockedSet = new Set(swarm?.weather_report?.blocked_roads || []);
+      const routeRoadSet = new Set(swarm?.route_plan?.route_road_ids || []);
+      const routeNodeSet = new Set(swarm?.route_plan?.route_nodes || []);
+
+      let markup = `<rect x="0" y="0" width="760" height="440" rx="12" fill="#020617" />`;
+
+      for (const road of network.roads) {
+        const a = coords[road.from_node];
+        const b = coords[road.to_node];
+        if (!a || !b) continue;
+
+        const isBlocked = blockedSet.has(road.road_id);
+        const isSafeRoute = routeRoadSet.has(road.road_id);
+
+        let stroke = "#334155";
+        let width = "2.5";
+        let dash = "";
+        if (isBlocked) {
+          stroke = "#f43f5e";
+          width = "3.5";
+          dash = "7 5";
+        } else if (isSafeRoute) {
+          stroke = "#34d399";
+          width = "5";
+        }
+
+        markup += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${stroke}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ""} stroke-linecap="round" />`;
+
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        const labelBg = isBlocked ? "#881337" : isSafeRoute ? "#064e3b" : "#0f172a";
+        const labelText = isBlocked ? `${road.road_id} BLOCKED` : road.road_id;
+        const labelColor = isBlocked ? "#fecdd3" : isSafeRoute ? "#a7f3d0" : "#94a3b8";
+
+        markup += `
+          <rect x="${(mx - 34).toFixed(1)}" y="${(my - 10).toFixed(1)}" width="68" height="18" rx="4" fill="${labelBg}" stroke="#1e293b" />
+          <text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="${labelColor}">${escapeHtml(labelText)}</text>
+        `;
+      }
+
+      for (const node of network.nodes) {
+        const pt = coords[node.id];
+        const isOnRoute = routeNodeSet.has(node.id);
+        let fill = "#94a3b8";
+        if (node.type === "WAREHOUSE") fill = "#38bdf8";
+        else if (node.type === "DISASTER_ZONE") fill = "#fbbf24";
+
+        const ring = isOnRoute ? `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="14" fill="none" stroke="#34d399" stroke-width="2.5" />` : "";
+        markup += `
+          ${ring}
+          <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="8.5" fill="${fill}" stroke="#020617" stroke-width="2" />
+          <text x="${pt.x.toFixed(1)}" y="${(pt.y - 16).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">${escapeHtml(node.id)}</text>
+        `;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    function renderStateTables(network) {
+      if (!network) return;
+      const warehousesHtml = network.warehouses
+        .map(
+          (w) => `
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-3">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white">${escapeHtml(w.name)}</span>
+              <span class="text-xs font-mono text-sky-300">${escapeHtml(w.warehouse_id)}</span>
+            </div>
+            <div class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-slate-300">
+              <span>Water: <strong class="text-slate-100">${w.stock.WATER_LITERS.toLocaleString()} L</strong></span>
+              <span>Medical: <strong class="text-slate-100">${w.stock.MEDICAL_KITS.toLocaleString()}</strong></span>
+              <span>Rations: <strong class="text-slate-100">${w.stock.FOOD_RATIONS.toLocaleString()}</strong></span>
+              <span>Tarps: <strong class="text-slate-100">${w.stock.SHELTER_TARPS.toLocaleString()}</strong></span>
+              <span>Generators: <strong class="text-slate-100">${w.stock.POWER_GENERATORS.toLocaleString()}</strong></span>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      const vehiclesHtml = network.vehicles
+        .map(
+          (v) => `
+          <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs">
+            <div>
+              <span class="font-semibold text-slate-100">${escapeHtml(v.vehicle_id)} · ${escapeHtml(v.name)}</span>
+              <span class="block text-slate-400">Node: ${escapeHtml(v.current_node)} · Cap: ${v.capacity_units.toLocaleString()}</span>
+            </div>
+            <span class="rounded-full px-2.5 py-0.5 font-semibold ${
+              v.status === "AVAILABLE" ? "bg-emerald-950 text-emerald-200 border border-emerald-500/40" : "bg-amber-950 text-amber-200 border border-amber-500/40"
+            }">${escapeHtml(v.status)}</span>
+          </div>`
+        )
+        .join("");
+
+      el("state-tables").innerHTML = `
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Supply Depots</h3>
+          ${warehousesHtml}
+        </div>
+        <div class="space-y-2 pt-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Emergency Fleet</h3>
+          ${vehiclesHtml}
+        </div>
+      `;
+    }
+
+    function setAgentCard(id, badgeText, badgeTone, bodyHtml) {
+      const badge = el(`badge-${id}`);
+      const toneClasses = {
+        live: "bg-emerald-950 text-emerald-200 border border-emerald-400/50",
+        fallback: "bg-amber-950 text-amber-200 border border-amber-400/50",
+        danger: "bg-rose-950 text-rose-200 border border-rose-400/50",
+      };
+      badge.className = `rounded-full px-2.5 py-0.5 text-xs font-semibold ${toneClasses[badgeTone] || toneClasses.fallback}`;
+      badge.textContent = badgeText;
+      el(`body-${id}`).innerHTML = bodyHtml;
+    }
+
+    function renderSwarmResults(data) {
+      state.lastSwarm = data;
+      renderNetworkMap(state.network, data);
+
+      const modeBadge = el("ai-mode-badge");
+      modeBadge.textContent = data.ai_mode === "gemini-live" ? "Mode: Gemini 3.5 Flash-Lite Live" : "Mode: Deterministic Fallback";
+      modeBadge.className = data.ai_mode === "gemini-live"
+        ? "inline-flex items-center rounded-full border border-sky-400/50 bg-sky-950 px-3 py-1 text-xs font-semibold text-sky-200"
+        : "inline-flex items-center rounded-full border border-amber-400/50 bg-amber-950 px-3 py-1 text-xs font-semibold text-amber-200";
+
+      el("latency-pill").textContent = `Latency: ${data.execution_time_ms.toFixed(1)} ms`;
+
+      const w = data.weather_report;
+      setAgentCard(
+        "weather",
+        w.severity,
+        w.severity === "CRITICAL" || w.severity === "HIGH" ? "danger" : "live",
+        `<p>${escapeHtml(w.hazard_summary)}</p>
+         <p class="mt-2 text-xs text-rose-300">Blocked: ${escapeHtml(w.blocked_roads.join(", ") || "None")}</p>`
+      );
+
+      const inv = data.inventory_plan;
+      setAgentCard(
+        "inventory",
+        `${inv.total_allocated.toLocaleString()} ALLOC`,
+        inv.ai_mode === "gemini-live" ? "live" : "fallback",
+        `<p>${escapeHtml(inv.allocation_rationale)}</p>
+         <p class="mt-2 text-xs text-sky-300">Primary Hub: ${escapeHtml(inv.primary_warehouse_id)}</p>`
+      );
+
+      const rt = data.route_plan;
+      setAgentCard(
+        "routing",
+        rt.route_status === "SAFE_PATH_FOUND" ? `${rt.total_distance_km} KM` : "HOLD",
+        rt.route_status === "SAFE_PATH_FOUND" ? "live" : "danger",
+        `<p>${escapeHtml(rt.route_advisory)}</p>
+         <p class="mt-2 text-xs text-emerald-300">Path: ${escapeHtml(rt.route_nodes.join(" → "))}</p>`
+      );
+
+      const disp = data.dispatch_order;
+      setAgentCard(
+        "dispatch",
+        disp.mission_status,
+        disp.mission_status === "DISPATCHED" ? "live" : "fallback",
+        `<p>${escapeHtml(disp.mission_briefing)}</p>
+         <p class="mt-2 text-xs text-slate-300">Order: <span class="font-mono text-white">${escapeHtml(disp.order_id)}</span></p>`
+      );
+
+      el("route-summary-banner").innerHTML = `
+        <strong class="text-emerald-300">Safe Route (${escapeHtml(rt.route_status)}):</strong>
+        ${escapeHtml(rt.route_nodes.join(" → "))} ·
+        <strong>${rt.total_distance_km} km</strong> (ETA ${rt.estimated_eta_minutes} min, detour +${rt.detour_overhead_km} km) ·
+        <span class="text-rose-300">Avoided Blocked Roads: ${escapeHtml(rt.avoided_blocked_roads.join(", ") || "None")}</span>
+      `;
+
+      el("agent-live-log").innerHTML = data.agent_logs
+        .map(
+          (entry) => `
+          <div class="rounded-lg border border-slate-800 bg-slate-900/90 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-sky-300">[${escapeHtml(entry.stage)}] ${escapeHtml(entry.agent)}</span>
+              <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-slate-200">${escapeHtml(entry.ai_mode)}</span>
+            </div>
+            <p class="mt-1.5 text-slate-200">${escapeHtml(entry.message)}</p>
+          </div>`
+        )
+        .join("");
+
+      const alertsHtml = disp.driver_alerts
+        .map(
+          (a) => `
+          <div class="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-emerald-200">Driver Alert → ${escapeHtml(a.driver_name)} (${escapeHtml(a.vehicle_id)})</span>
+              <span class="text-slate-300">${escapeHtml(a.driver_contact)}</span>
+            </div>
+            <p class="mt-2 text-slate-100">${escapeHtml(a.message)}</p>
+            <p class="mt-2 text-xs text-slate-300">Checkpoints: ${escapeHtml(a.checkpoints.join(" → "))}</p>
+          </div>`
+        )
+        .join("");
+
+      el("dispatch-output").innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-base font-bold text-white">${escapeHtml(disp.order_id)}</span>
+            <span class="rounded-full bg-sky-950 border border-sky-400/50 px-3 py-0.5 text-xs font-semibold text-sky-200">${escapeHtml(disp.mission_status)}</span>
+          </div>
+          <p class="mt-2 text-slate-200">${escapeHtml(disp.mission_briefing)}</p>
+        </div>
+        ${alertsHtml || '<p class="text-amber-300">No convoy alerts issued (mission on hold).</p>'}
+      `;
+    }
+
+    async function runSwarmRequest(url, options, triggerButton) {
+      const errorBox = el("form-error");
+      errorBox.classList.add("hidden");
+      triggerButton.disabled = true;
+      el("agent-live-log").innerHTML = `<p class="text-sky-300 font-medium">Executing Weather &amp; Inventory agents concurrently, then Routing &amp; Dispatch...</p>`;
+
+      try {
+        const res = await fetch(url, options);
+        const payload = await res.json();
+        if (!res.ok) {
+          throw new Error(payload.detail ? JSON.stringify(payload.detail) : `HTTP ${res.status}`);
+        }
+        renderSwarmResults(payload);
+      } catch (err) {
+        errorBox.textContent = `Dispatch validation or execution error: ${err.message}`;
+        errorBox.classList.remove("hidden");
+      } finally {
+        triggerButton.disabled = false;
+      }
+    }
+
+    el("target-zone").addEventListener("change", (event) => {
+      const selected = event.target.selectedOptions[0];
+      if (!selected) return;
+      el("target-lat").value = selected.dataset.lat;
+      el("target-lon").value = selected.dataset.lon;
+    });
+
+    el("simulate-cyclone-btn").addEventListener("click", () => {
+      runSwarmRequest("/api/simulate/cyclone", { method: "POST" }, el("simulate-cyclone-btn"));
+    });
+
+    el("dispatch-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const body = {
+        disaster_type: el("disaster-type").value,
+        target_zone_id: el("target-zone").value,
+        target_lat: parseFloat(el("target-lat").value),
+        target_lon: parseFloat(el("target-lon").value),
+        supply_category: el("supply-category").value,
+        quantity: parseInt(el("quantity").value, 10),
+        urgency: el("urgency").value,
+      };
+      runSwarmRequest(
+        "/api/dispatch",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        },
+        el("custom-dispatch-btn")
+      );
+    });
+
+    async function bootstrapDashboard() {
+      try {
+        const [healthRes, stateRes] = await Promise.all([fetch("/health"), fetch("/api/state")]);
+        const health = await healthRes.json();
+        const network = await stateRes.json();
+
+        state.network = network;
+        el("region-subtitle").textContent = network.region;
+        el("system-health-badge").innerHTML = `<span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>Healthy · ${
+          health.gemini_configured ? "Gemini Configured" : "Fallback Ready"
+        }`;
+
+        renderNetworkMap(network, null);
+        renderStateTables(network);
+      } catch (err) {
+        el("system-health-badge").textContent = "Backend Offline";
+      }
+    }
+
+    bootstrapDashboard();
+  </script>
+</body>
+</html>

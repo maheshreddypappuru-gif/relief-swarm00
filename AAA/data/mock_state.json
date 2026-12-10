@@ -1,0 +1,328 @@
+{
+  "region": "Andhra Pradesh Coastal Disaster Response Corridor",
+  "weather_telemetry": {
+    "CYCLONE": {
+      "wind_speed_kmh": 145.0,
+      "rainfall_mm_hr": 110.0,
+      "storm_surge_m": 3.4,
+      "visibility_km": 1.2
+    },
+    "FLOOD": {
+      "wind_speed_kmh": 62.0,
+      "rainfall_mm_hr": 95.0,
+      "storm_surge_m": 1.8,
+      "visibility_km": 2.5
+    },
+    "EARTHQUAKE": {
+      "wind_speed_kmh": 24.0,
+      "rainfall_mm_hr": 5.0,
+      "storm_surge_m": 0.0,
+      "visibility_km": 8.0
+    },
+    "HEATWAVE": {
+      "wind_speed_kmh": 18.0,
+      "rainfall_mm_hr": 0.0,
+      "storm_surge_m": 0.0,
+      "visibility_km": 9.5
+    },
+    "LANDSLIDE": {
+      "wind_speed_kmh": 48.0,
+      "rainfall_mm_hr": 82.0,
+      "storm_surge_m": 0.2,
+      "visibility_km": 2.0
+    }
+  },
+  "nodes": [
+    {
+      "id": "WH-VJA",
+      "name": "Vijayawada Central Relief Depot",
+      "lat": 16.5062,
+      "lon": 80.6480,
+      "type": "WAREHOUSE"
+    },
+    {
+      "id": "WH-TPT",
+      "name": "Tirupati Annamacharya Logistics Hub",
+      "lat": 13.6288,
+      "lon": 79.4192,
+      "type": "WAREHOUSE"
+    },
+    {
+      "id": "WH-VIZ",
+      "name": "Visakhapatnam Port Reserve",
+      "lat": 17.6868,
+      "lon": 83.2185,
+      "type": "WAREHOUSE"
+    },
+    {
+      "id": "JCT-RJY",
+      "name": "Rajahmundry River Junction",
+      "lat": 17.0005,
+      "lon": 81.8040,
+      "type": "JUNCTION"
+    },
+    {
+      "id": "JCT-OGL",
+      "name": "Ongole Inland Junction",
+      "lat": 15.5057,
+      "lon": 80.0499,
+      "type": "JUNCTION"
+    },
+    {
+      "id": "JCT-NLR",
+      "name": "Nellore Transit Hub",
+      "lat": 14.4426,
+      "lon": 79.9865,
+      "type": "JUNCTION"
+    },
+    {
+      "id": "ZONE-KKD",
+      "name": "Kakinada Coastal Shelter",
+      "lat": 16.9891,
+      "lon": 82.2475,
+      "type": "DISASTER_ZONE"
+    },
+    {
+      "id": "ZONE-MCH",
+      "name": "Machilipatnam Cyclone Sector",
+      "lat": 16.1875,
+      "lon": 81.1389,
+      "type": "DISASTER_ZONE"
+    },
+    {
+      "id": "ZONE-KVL",
+      "name": "Kavali Flooded Sector",
+      "lat": 14.9132,
+      "lon": 79.9930,
+      "type": "DISASTER_ZONE"
+    }
+  ],
+  "roads": [
+    {
+      "road_id": "R-101",
+      "name": "NH-16 Coastal Highway North",
+      "from_node": "WH-VIZ",
+      "to_node": "ZONE-KKD",
+      "distance_km": 145.0,
+      "travel_time_min": 170,
+      "elevation_m": 4,
+      "flood_risk": "HIGH"
+    },
+    {
+      "road_id": "R-102",
+      "name": "NH-16 Inland Bypass North",
+      "from_node": "WH-VIZ",
+      "to_node": "JCT-RJY",
+      "distance_km": 190.0,
+      "travel_time_min": 210,
+      "elevation_m": 38,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-103",
+      "name": "SH-40 Inland Godavari Link",
+      "from_node": "JCT-RJY",
+      "to_node": "ZONE-KKD",
+      "distance_km": 65.0,
+      "travel_time_min": 80,
+      "elevation_m": 24,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-104",
+      "name": "NH-216 Coastal Causeway",
+      "from_node": "ZONE-KKD",
+      "to_node": "ZONE-MCH",
+      "distance_km": 165.0,
+      "travel_time_min": 200,
+      "elevation_m": 3,
+      "flood_risk": "HIGH"
+    },
+    {
+      "road_id": "R-105",
+      "name": "NH-16 Inland Express",
+      "from_node": "WH-VJA",
+      "to_node": "JCT-RJY",
+      "distance_km": 160.0,
+      "travel_time_min": 175,
+      "elevation_m": 32,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-106",
+      "name": "NH-65 Delta Direct",
+      "from_node": "WH-VJA",
+      "to_node": "ZONE-MCH",
+      "distance_km": 68.0,
+      "travel_time_min": 85,
+      "elevation_m": 12,
+      "flood_risk": "MODERATE"
+    },
+    {
+      "road_id": "R-107",
+      "name": "NH-16 Southern Inland",
+      "from_node": "WH-VJA",
+      "to_node": "JCT-OGL",
+      "distance_km": 145.0,
+      "travel_time_min": 155,
+      "elevation_m": 28,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-108",
+      "name": "SH-45 Coastal Spur",
+      "from_node": "JCT-OGL",
+      "to_node": "ZONE-MCH",
+      "distance_km": 135.0,
+      "travel_time_min": 165,
+      "elevation_m": 5,
+      "flood_risk": "HIGH"
+    },
+    {
+      "road_id": "R-109",
+      "name": "NH-16 Kavali Corridor",
+      "from_node": "JCT-OGL",
+      "to_node": "ZONE-KVL",
+      "distance_km": 72.0,
+      "travel_time_min": 80,
+      "elevation_m": 18,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-110",
+      "name": "NH-16 Nellore Link",
+      "from_node": "ZONE-KVL",
+      "to_node": "JCT-NLR",
+      "distance_km": 55.0,
+      "travel_time_min": 65,
+      "elevation_m": 19,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-111",
+      "name": "NH-71 Tirupati Highland",
+      "from_node": "JCT-NLR",
+      "to_node": "WH-TPT",
+      "distance_km": 130.0,
+      "travel_time_min": 145,
+      "elevation_m": 145,
+      "flood_risk": "LOW"
+    },
+    {
+      "road_id": "R-112",
+      "name": "SH-58 Rayalaseema Ridge",
+      "from_node": "WH-TPT",
+      "to_node": "JCT-OGL",
+      "distance_km": 245.0,
+      "travel_time_min": 260,
+      "elevation_m": 120,
+      "flood_risk": "LOW"
+    }
+  ],
+  "warehouses": [
+    {
+      "warehouse_id": "WH-VJA",
+      "name": "Vijayawada Central Relief Depot",
+      "node_id": "WH-VJA",
+      "lat": 16.5062,
+      "lon": 80.6480,
+      "stock": {
+        "WATER_LITERS": 12000,
+        "MEDICAL_KITS": 450,
+        "FOOD_RATIONS": 3500,
+        "SHELTER_TARPS": 900,
+        "POWER_GENERATORS": 25
+      }
+    },
+    {
+      "warehouse_id": "WH-TPT",
+      "name": "Tirupati Annamacharya Logistics Hub",
+      "node_id": "WH-TPT",
+      "lat": 13.6288,
+      "lon": 79.4192,
+      "stock": {
+        "WATER_LITERS": 8000,
+        "MEDICAL_KITS": 600,
+        "FOOD_RATIONS": 2400,
+        "SHELTER_TARPS": 700,
+        "POWER_GENERATORS": 30
+      }
+    },
+    {
+      "warehouse_id": "WH-VIZ",
+      "name": "Visakhapatnam Port Reserve",
+      "node_id": "WH-VIZ",
+      "lat": 17.6868,
+      "lon": 83.2185,
+      "stock": {
+        "WATER_LITERS": 5000,
+        "MEDICAL_KITS": 250,
+        "FOOD_RATIONS": 1800,
+        "SHELTER_TARPS": 400,
+        "POWER_GENERATORS": 15
+      }
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-01",
+      "name": "Heavy Relief Truck Alpha",
+      "type": "TRUCK",
+      "capacity_units": 5000,
+      "current_node": "WH-VJA",
+      "lat": 16.5062,
+      "lon": 80.6480,
+      "status": "AVAILABLE",
+      "driver_name": "R. Karthik",
+      "driver_contact": "+91-98480-11001"
+    },
+    {
+      "vehicle_id": "VEH-02",
+      "name": "All-Terrain Medical Van",
+      "type": "AMBULANCE_VAN",
+      "capacity_units": 1200,
+      "current_node": "WH-TPT",
+      "lat": 13.6288,
+      "lon": 79.4192,
+      "status": "AVAILABLE",
+      "driver_name": "S. Priya",
+      "driver_contact": "+91-98480-11002"
+    },
+    {
+      "vehicle_id": "VEH-03",
+      "name": "High-Clearance 4x4 Convoy",
+      "type": "4X4_CARGO",
+      "capacity_units": 2500,
+      "current_node": "WH-VJA",
+      "lat": 16.5100,
+      "lon": 80.6520,
+      "status": "AVAILABLE",
+      "driver_name": "M. Naveen",
+      "driver_contact": "+91-98480-11003"
+    },
+    {
+      "vehicle_id": "VEH-04",
+      "name": "Coastal Amphibious Carrier",
+      "type": "AMPHIBIOUS",
+      "capacity_units": 3000,
+      "current_node": "WH-VIZ",
+      "lat": 17.6868,
+      "lon": 83.2185,
+      "status": "AVAILABLE",
+      "driver_name": "A. Lakshmi",
+      "driver_contact": "+91-98480-11004"
+    },
+    {
+      "vehicle_id": "VEH-05",
+      "name": "Inland Tanker Bravo",
+      "type": "TANKER",
+      "capacity_units": 8000,
+      "current_node": "JCT-OGL",
+      "lat": 15.5057,
+      "lon": 80.0499,
+      "status": "EN_ROUTE",
+      "driver_name": "K. Suresh",
+      "driver_contact": "+91-98480-11005"
+    }
+  ]
+}
